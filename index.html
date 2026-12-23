@@ -51,6 +51,17 @@
 .journeyV2 .experienceList article:hover{background:#2c4b50}
 .journeyV2 .experienceList small{color:#abc9bf}
 .journeyV2 .experienceList p{color:#d0dcd8}
+/* Keep creator stats legible in iOS and in-app browsers. */
+.metrics .metric::after{content:none!important;display:none!important}
+.metrics .metric{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-width:0}
+.metrics .metric b,.metrics .metric small{position:relative;z-index:1}
+.metrics .metric small{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:600px){
+  .featureXhs .stamp{display:none}
+  .metrics .metric{min-height:165px;padding:24px}
+  .metrics .metric b{font-size:clamp(66px,20vw,96px)!important;line-height:.9}
+  .metrics .metric small{font-size:14px;line-height:1.5;margin:0}
+}
 </style><nav class="nav"><a class="logo" href="#top">Yc.</a><div class="navlinks"><a href="#creator" data-en="Creator" data-zh="创作者">创作者</a><a href="#studio" data-en="Studio" data-zh="工作台">工作台</a><a href="#projects" data-en="Projects" data-zh="项目">项目</a><a href="#journey" data-en="Experience" data-zh="经历">经历</a><a href="#contact" data-en="Contact" data-zh="联系">联系</a><button class="lang" id="lang">EN</button></div></nav>
 <aside class="chapterRail" aria-label="Explore the portfolio chapters"><div class="railLine"></div><a href="#top" data-rail="top" aria-label="Introduction"><i></i><span>INTRO</span></a><a href="#creator" data-rail="creator" aria-label="Creator"><i></i><span>CREATOR</span></a><a href="#studio" data-rail="studio" aria-label="Yoyo Creator Studio"><i></i><span>STUDIO</span></a><a href="#projects" data-rail="projects" aria-label="AI and projects"><i></i><span>AI WORK</span></a><a href="#model" data-rail="model" aria-label="Interactive 3D project"><i></i><span>3D</span></a><a href="#journey" data-rail="journey" aria-label="Experience"><i></i><span>EXPERIENCE</span></a><a href="#contact" data-rail="contact" aria-label="Contact"><i></i><span>CONTACT</span></a></aside><header class="worldHero" id="top">
   <div class="worldIntro">
