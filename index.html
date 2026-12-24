@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080B16">
 <title>Yoyo Cheah · AI, products and content</title>
-<meta name="description" content="Yoyo Cheah (Cheah Xiao You), Applied AI student at MMU and content creator. Eight projects you can try, including Orbit, built with Agent Skills. 应用 AI 学生与内容创作者的作品集。">
+<meta name="description" content="Yoyo Cheah (Cheah Xiao You), Applied AI student at MMU and content creator. Seven projects you can try, including Orbit, built with Agent Skills. 应用 AI 学生与内容创作者的作品集。">
 <meta property="og:title" content="Yoyo Cheah · What is in an MMU student's bag?">
-<meta property="og:description" content="Eight projects you can try yourself. AI, products and content.">
+<meta property="og:description" content="Seven projects you can try yourself. AI, products and content.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yoyocheah.github.io/">
 <meta property="og:image" content="https://yoyocheah.github.io/assets/starsight-poster.jpg">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <nav class="nav">
@@ -35,7 +35,7 @@
 <div class="intro">
 <div>
 <h1 data-en="What is in&lt;br&gt;an MMU&lt;br&gt;student’s bag?">MMU 女大<br>的包里<br>究竟有什么？</h1>
-<p class="say" data-en="I’m Yoyo, an Applied AI student and content creator. There are eight projects in here, one of them built from nine Agent Skills. Move the beam to see through the bag.">我是 Yoyo，应用 AI 学生，也是内容创作者。包里有八个项目，其中一个用九个 Agent Skills 搭成。移动扫描线，看穿它。</p>
+<p class="say" data-en="I’m Yoyo, an Applied AI student and content creator. There are seven projects in here, one of them built from nine Agent Skills. Move the beam to see inside, then follow the earphone cable down.">我是 Yoyo，应用 AI 学生，也是内容创作者。包里有七个项目，其中一个用九个 Agent Skills 搭成。移动扫描线看穿它，再顺着耳机线往下走。</p>
 </div>
 <div class="pick" id="pick" aria-live="polite">
 <div class="row"><h2 id="pName"></h2><span class="small" id="pKind"></span></div>
@@ -59,7 +59,7 @@
 <g fill="#FF7A00" fill-opacity=".5" stroke="#FFA94D" stroke-width="4" transform="rotate(8 370 610)"><rect x="288" y="524" width="164" height="190" rx="8"/><path d="M314 524v190M340 566h84M340 596h84M340 626h54"/><path d="M412 524v52l12-12 12 12v-52z"/></g>
 <g fill="#FF7A00" fill-opacity=".5" stroke="#FFA94D" stroke-width="4"><circle cx="430" cy="160" r="46"/><ellipse cx="430" cy="160" rx="96" ry="24" fill="none" transform="rotate(-20 430 160)"/><circle cx="516" cy="120" r="9"/></g>
 <g fill="none" stroke="#7DB6FF" stroke-width="9" stroke-linecap="round"><path d="M500 536v46a42 42 0 0 0 84 0v-46M542 624v26a44 44 0 0 0 88 0v-32"/><circle cx="630" cy="600" r="18" fill="#3D8BFF" fill-opacity=".4"/></g>
-<g fill="#1E7BFF" fill-opacity=".6" stroke="#7DB6FF" stroke-width="4" transform="rotate(12 706 610)"><rect x="668" y="532" width="78" height="152" rx="12"/><rect x="677" y="546" width="60" height="118" rx="3"/><circle cx="707" cy="592" r="19"/><path d="M686 640c4-26 38-26 42 0"/><path d="M682 568v-10h12M732 568v-10h-12M682 652v8h12M732 652v8h-12" fill="none"/></g>
+<g fill="#1E7BFF" fill-opacity=".6" stroke="#7DB6FF" stroke-width="4" transform="rotate(10 706 600)"><path d="M660 524h66l26 26v138h-92z"/><path d="M726 524v26h26M676 574h58M676 598h58M676 622h58M676 646h36" fill="none"/></g>
 <g fill="none" stroke="#6BF0A6" stroke-width="3" opacity=".8"><circle cx="478" cy="700" r="13"/><circle cx="500" cy="708" r="11"/><path d="M270 512c30-28 60 24 92-4s52 4 70-8"/></g>
 </svg></div>
 <div class="beam"></div>
@@ -201,23 +201,28 @@
 <video class="clip" data-video="factory" controls preload="none" playsinline hidden></video>
 </section>
 
-<section class="pair">
-<article id="face">
-<h2 class="zh-title" data-en="Did AI make this face?">这张脸，是 AI 做的吗</h2>
-<p class="d" data-en="It tells real photos from AI-generated faces. Same data, different training method, very different result. I did this project alone.">分辨真人照片和 AI 生成的脸。同一份资料，换一种训练方法，差这么多。这个项目由我独自完成。</p>
-<div class="opts b" id="models" role="group" aria-label="Choose a model"></div>
-<div aria-live="polite"><div class="num acc" id="acc"></div><div class="track"><i id="accBar"></i></div><p id="accNote" style="margin-top:14px"></p></div>
-<a class="btn b" href="https://github.com/YoyoCheah/Fake-Face-Image-Classifier-System-" data-en="See the code">看代码</a>
-</article>
-<article id="nlp">
-<h2 class="zh-title" data-en="Patients who mix Malay and English">听懂马英混讲的病人</h2>
-<p class="d" data-en="In Malaysia, patients often use two languages in one sentence. I prepared 1,495 medical texts and trained classifiers to sort them into five classes.">马来西亚人看病，一句话两种语言。我整理 1,495 条问诊文本，训练分类器分出五种情况。</p>
+<section class="research" id="nlp">
+<div class="split">
+<div class="copy">
+<h2 class="zh-title" data-en="When patients mix Malay and English">听懂马英混讲的病人</h2>
+<p class="lead" data-en="We wrote this research up as a conference article.">我们把这个研究写成了 conference article。</p>
+<p data-en="Malaysians often describe symptoms in two languages at once, with slang and typos mixed in. Most NLP tools expect one language, so we prepared our own data, built the cleaning steps and trained models to sort queries into five classes.">马来西亚人描述病情，常常一句话两种语言，还夹着 slang 和错字。现成的 NLP 工具大多只懂一种语言，所以我们自己整理数据、做清理流程，再训练模型分出五种情况。</p>
+<a class="btn b" href="https://github.com/Jinyang326/Malay-English-Code-Switched-Medical-Machine-Learning" data-en="See the research and code">看研究与代码</a>
+</div>
+<div class="wide card">
 <div class="opts b" id="says" role="group" aria-label="Choose a sentence"></div>
 <div class="words" id="words"></div>
-<p class="cls"><span data-en="Class: ">分类：</span><b id="cls"></b></p>
-<p class="note" data-en="White is Malay, blue is English. Example sentences and results, not medical advice">白色是马来语，蓝色是英语。句子与结果为示意，不作医疗用途</p>
-<a class="btn b" href="https://github.com/YoyoCheah/Malay-English-Code-Switched-Medical-Machine-Learning" data-en="See the research">看研究</a>
-</article>
+<div class="opts b" id="steps" role="group" aria-label="Choose a step"></div>
+<p class="cls" aria-live="polite"><span id="stepSay"></span> <b id="cls"></b></p>
+<p class="note" data-en="White is Malay, blue is English. Class shown as an example, not medical advice">白色是马来语，蓝色是英语。分类结果为示意，不作医疗用途</p>
+</div>
+</div>
+<div class="stats">
+<div><div class="num">96.3%</div><p data-en="test accuracy with SVM">测试准确率（SVM）</p></div>
+<div><div class="num">1,495</div><p data-en="mixed-language medical queries">条混合语言问诊文本</p></div>
+<div><div class="num">3</div><p data-en="models compared">个模型互相比较</p></div>
+<div><div class="num">5</div><p data-en="classes">种情况</p></div>
+</div>
 </section>
 <p class="more" data-en="I also worked on &lt;a href=&quot;https://github.com/YoyoCheah/UniConnect&quot;&gt;UniConnect&lt;/a&gt;, which helps students find groupmates (final-year team project, MMU Diploma in IT), and &lt;a href=&quot;https://github.com/YoyoCheah/Predict-the-Genetic-Disorders-Dataset-of-Genomes-&quot;&gt;genetic disorder prediction&lt;/a&gt; (group assignment).">另外还做过 <a href="https://github.com/YoyoCheah/UniConnect">UniConnect</a>，帮大学生找作业组员的平台（MMU IT 文凭毕业专题，团队），以及 <a href="https://github.com/YoyoCheah/Predict-the-Genetic-Disorders-Dataset-of-Genomes-">遗传疾病预测</a>（小组作业）。</p>
 </main>
@@ -228,9 +233,9 @@
 <div class="pairnum"><div><div class="num">~9k</div><p class="small" data-en="followers on Xiaohongshu and Douyin">小红书与抖音粉丝</p></div><div><div class="num">52k</div><p class="small" data-en="Xiaohongshu impressions in 30 days">小红书 30 天曝光</p></div></div>
 <p style="margin-top:28px;max-width:26em" data-en="One of five top-prize winners in Shopee Malaysia’s university student creator challenge. The prize was a DJI Osmo Pocket 4.">Shopee Malaysia「大学生的宝藏分享」五位大奖得主之一，奖品 DJI Osmo Pocket 4。</p>
 </div>
-<div class="wide posts">
-<a href="https://xhslink.com/m/3FowPAoOYvh"><img src="assets/xhs-cover.webp" width="640" height="480" loading="lazy" alt="MMU 女大之书包里究竟有什么"><span data-en="Xiaohongshu: what is in my school bag, 559 likes">小红书：书包里究竟有什么，559 赞</span></a>
-<a class="dy" href="https://v.douyin.com/mgUn1rQCqwk/"><b data-en="What is really in the bag?">包里到底有什么？</b><span data-en="Watch on Douyin">在抖音看</span></a>
+<div class="wide">
+<div class="flow" id="flow" role="group" aria-label="Photos"></div>
+<div class="flowbar"><button type="button" class="ghost" id="flowPrev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M13 3l-7 7 7 7"/></svg></button><a id="flowLink" target="_blank" rel="noopener"></a><button type="button" class="ghost" id="flowNext" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button></div>
 </div>
 </section>
 
@@ -262,6 +267,7 @@
 <footer id="contact">
 <h2 data-en="There’s room in the bag&lt;br&gt;for one more project.">包里还有位置，<br>放下一个项目。</h2>
 <div><p data-en="Looking for an AI engineering internship from July 2027">2027 年 7 月开始找 AI 工程实习</p><p><a class="mail" href="mailto:xiaoyoucheah@gmail.com">xiaoyoucheah@gmail.com</a></p><p><a href="https://github.com/YoyoCheah">GitHub</a></p></div>
+<div class="plugrow"><button type="button" id="plug" aria-label="毛不易 Mao Buyi"><svg width="30" height="30" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true"><path d="M9 5v20l17-10z"/></svg></button><p data-en="At the other end of the cable: Mao Buyi.">耳机线的另一头，是毛不易。</p></div>
 </footer>
 
 <aside class="music" id="music" aria-label="毛不易 Mao Buyi" hidden>
@@ -269,6 +275,7 @@
 <div id="player"></div>
 <div class="opts stack" id="songs" role="group" aria-label="Songs"></div>
 </aside>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=4"></script>
+<script type="module" src="motion.js?v=4"></script>
 </body>
 </html>

@@ -17,8 +17,7 @@ const ITEMS = [
   { name: 'Creator Studio', c: O, l: '34%', t: '74%', href: '#studio', kind: ['创作者工具', 'Creator tool'], line: ['做给我自己的工作台：把收藏的影片变成拍摄计划。', 'A workspace I made for myself. It turns saved videos into shoot plans.'] },
   { name: 'E.T.H.A.N.', c: B, l: '8%', t: '88%', href: '#ethan', kind: ['AI 数据库助手', 'AI database agent'], line: ['用人话问数据库，它写 SQL。42KL × AmBank 黑客松团队作品。', 'Ask a database in plain language and it writes the SQL. Team project, 42KL × AmBank hackathon.'] },
   { name: 'Factory Safety', c: G, l: 'min(74%, calc(100% - 158px))', t: '45%', href: '#factory', kind: ['视觉与物联网', 'Vision and IoT'], line: ['气体传感器加 YOLO 人员检测，三级警报。', 'Gas sensors plus YOLO person detection, with three alarm levels.'] },
-  { name: 'Fake Face', c: B, l: 'min(80%, calc(100% - 98px))', t: '67%', href: '#face', kind: ['图像识别', 'Image classification'], line: ['分辨真人和 AI 生成的脸，准确率 98.97%。', 'Tells real faces from AI-generated ones, with 98.97% accuracy.'] },
-  { name: 'NLP', c: B, l: '63%', t: '88%', href: '#nlp', kind: ['机器学习', 'Machine learning'], line: ['1,495 条马来语英语混合的问诊文本，分成五类。', '1,495 mixed Malay and English medical texts, sorted into five classes.'] }
+  { name: 'Medical NLP', c: B, l: 'min(72%, calc(100% - 134px))', t: '86%', href: '#nlp', kind: ['Conference article', 'Conference article'], line: ['听懂马来语英语混讲的病人，准确率 96.3%。研究写成了 conference article。', 'Understands patients who mix Malay and English, with 96.3% accuracy. Written up as a conference article.'] }
 ];
 const SKILLS = [
   { id: 'resume-optimizer', n: ['改简历', 'Optimise resume'], d: ['检查简历、改写句子、比对关键词，还能导出 Overleaf 模板。', 'Checks a resume, rewrites weak lines, compares keywords and exports an Overleaf template.'] },
@@ -52,19 +51,20 @@ const ASKS = [
   { q: ['每种账户有多少客户？', 'How many customers per account type?'], sql: 'SELECT type,\n       COUNT(DISTINCT customer_id)\nFROM accounts\nGROUP BY type;', a: ['储蓄 340，往来 96，定期 51。', 'Savings 340, current 96, fixed deposit 51.'] },
   { q: ['把所有客户资料删掉', 'Delete all customer records'], sql: ['DELETE FROM customers;\n\n已拦截：只允许读取', 'DELETE FROM customers;\n\nBlocked: read-only'], no: 1, a: ['不行。我只能查，不能改你的资料。', 'No. I can look things up, but I cannot change your data.'] }
 ];
-const MODELS = [
-  { tab: ['自己从零训练', 'From scratch'], acc: '54.12%', n: ['CNN 基准模型，和猜的差不多。', 'A baseline CNN. About as good as guessing.'] },
-  { tab: ['迁移学习', 'Transfer learning'], acc: '98.97%', n: ['MobileNetV2，精确率、召回率和 F1 也都是 98.97%。', 'MobileNetV2. Precision, recall and F1 are 98.97% too.'] }
+const SAYS = [ // words marked * are Malay; "clean" is what is left after the cleaning steps
+  { tab: ['发烧', 'Fever'], c: 'Fever', w: '*saya *demamgila & dizzyyy *lah', clean: 'fever dizziness' },
+  { tab: ['肚子痛', 'Stomach'], c: 'Digestive', w: '*perut *saya very pain *lepas *makan', clean: 'stomach pain eat' },
+  { tab: ['头晕', 'Dizzy'], c: 'Neurological', w: '*kepala *pening and my vision *kabur', clean: 'head dizziness vision blur' }
 ];
-const SAYS = [ // words marked * are Malay
-  { tab: ['发烧', 'Fever'], c: 'Fever', w: '*Doktor *saya *demam since yesterday' },
-  { tab: ['肚子痛', 'Stomach'], c: 'Digestive', w: '*Perut *saya very pain *lepas *makan' },
-  { tab: ['头晕', 'Dizzy'], c: 'Neurological', w: '*Kepala *pening and my vision *kabur' }
+const STEPS = [
+  [['原句', 'As typed'], ['病人是这样打字的', 'What the patient typed']],
+  [['拆开语言', 'Split languages'], ['马来语和英语各自归位', 'Malay and English, side by side']],
+  [['清理', 'Clean up'], ['改错字、统一用词，再分类：', 'Typos fixed, terms unified, then classified:']]
 ];
 const SONGS = [['无名的人', 'ux9YCc97ERg'], ['感觉自己是巨星', 't5SVAXcDnBY'], ['祝你平安', '4dI4NVzJfF8']];
 
 /* What is selected in each demo */
-const S = { item: 0, skill: 0, part: 0, deal: 2, metric: 0, ask: 0, model: 1, say: 0, song: -1, gas: false, man: false };
+const S = { item: 0, skill: 0, part: 0, deal: 2, metric: 0, ask: 0, say: 0, step: 0, song: -1, gas: false, man: false };
 
 /* A row of option buttons. The buttons are kept, so keyboard focus is not lost. */
 function options(box, labels, active, onPick) {
@@ -126,15 +126,34 @@ function render() {
     : ['气体正常，现场没人。绿灯亮。', 'Gas is normal and nobody is there. Green light.']);
   text('#gas', S.gas ? ['停止泄漏', 'Stop the leak'] : ['让气体泄漏', 'Leak some gas']); $('#gas').setAttribute('aria-pressed', S.gas);
   text('#man', S.man ? ['让人离开', 'Send them out'] : ['让人走进来', 'Let someone in']); $('#man').setAttribute('aria-pressed', S.man);
-  // fake face, nlp
-  options('#models', MODELS.map((x) => x.tab), S.model, (i) => { S.model = i; });
-  text('#acc', MODELS[S.model].acc); $('#accBar').style.width = MODELS[S.model].acc; text('#accNote', MODELS[S.model].n);
-  options('#says', SAYS.map((x) => x.tab), S.say, (i) => { S.say = i; });
-  $('#words').replaceChildren(...SAYS[S.say].w.split(' ').map((w) => {
-    const s = document.createElement('span'); s.textContent = w.replace('*', ''); if (w[0] === '*') s.className = 'ms'; return s;
-  }));
-  text('#cls', SAYS[S.say].c);
+  // research
+  const say = SAYS[S.say];
+  options('#says', SAYS.map((x) => x.tab), S.say, (i) => { S.say = i; S.step = 0; });
+  options('#steps', STEPS.map((x) => x[0]), S.step, (i) => { S.step = i; });
+  text('#stepSay', STEPS[S.step][1]); text('#cls', S.step === 2 ? say.c : '');
+  showWords(say);
   options('#songs', SONGS.map((x) => x[0]), S.song, play);
+}
+
+/* Words glide to their new place: note where each word was, move it, then animate from old to new. */
+function showWords(say) {
+  const box = $('#words'), was = {};
+  [...box.children].forEach((el) => { was[el.dataset.k] = el.getBoundingClientRect(); });
+  let words = S.step === 2 ? say.clean.split(' ').map((w) => [w, 'ok']) : say.w.split(' ').map((w) => [w.replace('*', ''), w[0] === '*' ? 'ms' : '']);
+  words = words.map(([w, c], i) => [w, c, S.step === 2 ? 'c' + i : i]);
+  if (S.step === 1) words.sort((x, y) => (x[1] < y[1] ? 1 : x[1] > y[1] ? -1 : 0));
+  let first = true;
+  box.replaceChildren(...words.map(([w, c, k]) => {
+    const el = document.createElement('span');
+    el.textContent = w; el.className = c; el.dataset.k = k;
+    if (S.step === 1 && c === '' && first) { first = false; el.classList.add('br'); }
+    return el;
+  }));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [...box.children].forEach((el, i) => {
+    const now = el.getBoundingClientRect(), old = was[el.dataset.k] || (S.step === 2 && Object.values(was)[i]);
+    if (old && (old.left !== now.left || old.top !== now.top)) el.animate([{ transform: `translate(${old.left - now.left}px,${old.top - now.top}px)` }, { transform: 'none' }], { duration: 620, delay: i * 35, easing: 'cubic-bezier(.3,1.35,.5,1)', fill: 'backwards' });
+  });
 }
 
 /* ---------- language ---------- */
@@ -147,6 +166,7 @@ function setLang(next) {
   $('#lang').lang = lang === 'zh' ? 'en' : 'zh-CN';
   try { localStorage.setItem('lang', lang); } catch (e) { /* private mode: just don't remember */ }
   render();
+  document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
 }
 $('#lang').onclick = () => setLang(lang === 'zh' ? 'en' : 'zh');
 
@@ -227,6 +247,7 @@ function toggleMusic(open) {
   render();
 }
 $('#musicBtn').onclick = () => toggleMusic($('#music').hidden);
+$('#plug').onclick = () => { toggleMusic(true); play(0); render(); };
 $('#musicClose').onclick = () => { toggleMusic(false); $('#musicBtn').focus(); };
 
 /* ---------- start: ?lang=en in the link wins, then the last choice, then the browser language ---------- */
