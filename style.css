@@ -60,7 +60,7 @@ html[lang=en] .hero h1{font-size:clamp(42px,5.2vw,76px);line-height:1.06}
 .pick .row{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:baseline}
 .pick .btn{margin:0}.pick .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .ghost{border:1px solid #5A678F;padding:12px 22px;font-size:18px;line-height:1.5}
-.scanner{--scan:72%;position:relative;flex:1.75 1 460px;min-width:0;aspect-ratio:772/724;background:#0B1430;touch-action:pan-y;cursor:ew-resize}
+.scanner{--scan:72%;position:relative;flex:1.75 1 460px;min-width:0;aspect-ratio:772/724;background:#0B1430;touch-action:pan-y;cursor:ew-resize;align-self:flex-start}
 .scanner>div{position:absolute;inset:0}
 .scanner svg{display:block;width:100%;height:100%}
 .xray{clip-path:inset(-10% calc(100% - var(--scan)) -10% 0)}
